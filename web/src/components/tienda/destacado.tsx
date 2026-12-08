@@ -30,7 +30,7 @@ export function Destacado() {
             src={producto.foto}
             alt={nombre}
             loading="lazy"
-            className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
+            className="absolute inset-0 size-full object-cover object-[center_30%] transition duration-700 group-hover:scale-105"
           />
         </div>
         <div className="flex flex-[1.3_1_380px] flex-col justify-center gap-3 p-5 sm:gap-4 sm:p-[clamp(24px,4vw,52px)]">

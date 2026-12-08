@@ -123,11 +123,11 @@ export const TIENDA = {
   // --- Catálogo ---
   // Un perfume puede estar en varias categorías (ej: "Árabes" y "Hombre").
   categorias: [
-    { id: "arabe", nombre: "Árabes", descripcion: "Lattafa, Armaf, Rasasi, Afnan", foto: "/fotos/bakhoor.jpg", pos: "center 40%" },
-    { id: "mujer", nombre: "Mujer", descripcion: "Lattafa Yara, Chanel, YSL", foto: "/fotos/coco.jpg" },
-    { id: "hombre", nombre: "Hombre", descripcion: "Asad, Club de Nuit, Dior", foto: "/fotos/acqua.jpg", pos: "center 35%" },
-    { id: "unisex", nombre: "Unisex", descripcion: "Para compartir", foto: "/fotos/rasasi-dhan-oud.jpg", enPortada: false },
-    { id: "disenador", nombre: "Diseñador", descripcion: "Dior, Chanel, YSL y más", foto: "/fotos/chanel5.jpg", enPortada: false },
+    { id: "arabe", nombre: "Árabes", descripcion: "Lattafa, Armaf, Rasasi, Afnan", foto: "/fotos/ilustraciones/lattafa-khamrah.svg", pos: "center 20%" },
+    { id: "mujer", nombre: "Mujer", descripcion: "Lattafa Yara, Chanel, YSL", foto: "/fotos/ilustraciones/chanel-coco-mademoiselle.svg", pos: "center 20%" },
+    { id: "hombre", nombre: "Hombre", descripcion: "Asad, Club de Nuit, Dior", foto: "/fotos/ilustraciones/dior-sauvage.svg", pos: "center 20%" },
+    { id: "unisex", nombre: "Unisex", descripcion: "Para compartir", foto: "/fotos/ilustraciones/rasasi-dhan-oud.svg", enPortada: false },
+    { id: "disenador", nombre: "Diseñador", descripcion: "Dior, Chanel, YSL y más", foto: "/fotos/ilustraciones/chanel-n5.svg", enPortada: false },
   ] as Categoria[],
   // Categoría con acceso directo en la barra inferior del celular.
   categoriaDestacada: "arabe",
@@ -157,7 +157,7 @@ export const TIENDA = {
 
   slides: [
     {
-      foto: "/fotos/banner-million.jpg",
+      foto: "/fotos/ilustraciones/rabanne-1-million.svg",
       alt: "Frasco dorado de Rabanne 1 Million Parfum",
       eyebrow: "Para él",
       titulo: "Brilla con 1 Million",
@@ -168,7 +168,7 @@ export const TIENDA = {
       pos: "30% center",
     },
     {
-      foto: "/fotos/chanel5.jpg",
+      foto: "/fotos/ilustraciones/chanel-n5.svg",
       alt: "Frasco de Chanel N°5 iluminado",
       eyebrow: "Para ella",
       titulo: "La elegancia de un clásico",
@@ -228,7 +228,7 @@ export const TIENDA = {
     resumen: "Parfum · 50 / 100 ml",
     descripcion: "La versión más intensa del clásico dorado: cuero, ámbar y flor de naranjo. Ideal para la noche.",
     caracteristicas: ["Ámbar amaderada", "Noche"],
-    foto: "/fotos/banner-million.jpg",
+    foto: "/fotos/ilustraciones/rabanne-1-million.svg",
     variantes: [
       { nombre: "50 ml", precio: "104990", stock: "4", codigo: "7800001000093" },
       { nombre: "100 ml", precio: "139990", stock: "3", codigo: "7800001000109" },
@@ -236,8 +236,7 @@ export const TIENDA = {
   } as EjemploProducto,
 
   // Créditos de las fotos (obligatorios si usas fotos con licencia CC). "" para no mostrar nada.
-  creditosFotos:
-    "Fotos referenciales de Wikimedia Commons (CC0, CC BY, CC BY-SA): DYVER, Kevin Rheese, Brownchl, Dsuarez04, Jacek Halicki, Javier Velez, Rypptc, Miansari66, Tauseef perfumes, Fseddiqi1983, آية سعيد البيطار. Las ilustraciones de frascos son referenciales.",
+  creditosFotos: "",
 
   // Cifras de ejemplo con las que parte el "Resumen de hoy" del panel (se suman las ventas de la demo).
   cifrasDemo: {

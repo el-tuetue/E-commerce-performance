@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+<defs>
+<radialGradient id="fondo" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#EFE2D2"/><stop offset="1" stop-color="#CDB396"/></radialGradient>
+<linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B1408"/><stop offset=".35" stop-color="#6B3A1A"/><stop offset=".6" stop-color="#6B3A1A"/><stop offset="1" stop-color="#2B1408"/></linearGradient>
+<linearGradient id="tapa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D184"/><stop offset=".55" stop-color="#9C7024"/><stop offset="1" stop-color="#F0D184"/></linearGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="sombra" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<filter id="suave"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="1200" height="1500" fill="url(#fondo)"/>
+<rect y="1150" width="1200" height="350" fill="#CDB396" opacity=".55"/>
+<g transform="translate(600 1135) scale(1.38) translate(-600 -1135)">
+<ellipse cx="600" cy="1135" rx="300" ry="38" fill="url(#sombra)"/>
+<rect x="420" y="600" width="360" height="520" rx="22" fill="url(#vidrio)"/>
+<rect x="435" y="640" width="38" height="440" rx="19" fill="url(#brillo)" filter="url(#suave)" opacity=".8"/>
+<rect x="470" y="780" width="260" height="150" rx="10" fill="none" stroke="#E8CC8A" stroke-width="3" opacity=".85"/>
+<line x1="510" y1="855.0" x2="690" y2="855.0" stroke="#E8CC8A" stroke-width="2" opacity=".6"/>
+<circle cx="600" cy="855.0" r="14" fill="none" stroke="#E8CC8A" stroke-width="3" opacity=".85"/>
+<rect x="545" y="565" width="110" height="40" fill="url(#tapa)"/><rect x="505" y="455" width="190" height="120" rx="8" fill="url(#tapa)"/>
+</g>
+</svg>
