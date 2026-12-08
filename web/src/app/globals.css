@@ -21,8 +21,8 @@
   --color-humo: #d8cccb;
   --color-niebla: #ece2e1;
 
-  --color-fondo: #fcf9f8;
-  --color-panel: #f5efee;
+  --color-fondo: #f6f1ef; /* un poco más oscuro que las tarjetas, para que resalten */
+  --color-panel: #f1eae8;
   --color-crema: #f4ecea;
   --color-tabla: #fbf7f6;
   --color-borde: #ecdfdd;
@@ -35,6 +35,12 @@
   --color-sobre-marca: #ffffff; /* texto sobre botones de color marca */
   --color-boton: #ffffff; /* botón claro sobre bloques oscuros o fotos */
   --color-boton-texto: #1a1112;
+
+  --color-vino: #a51d29; /* rojo del logo: botón principal de la portada (no cambia en oscuro) */
+  --color-vino-oscuro: #861620;
+  --color-oferta: #b3121f; /* cinta "Oferta" (texto blanco) */
+  --color-oferta-texto: #b3121f; /* precio en oferta */
+  --color-oferta-fondo: #fbe6e7;
 
   --color-ok: #2e6b3f;
   --color-whatsapp: #17784a; /* botón "Consultar por WhatsApp" (versión catálogo); texto blanco 5:1 */
@@ -153,6 +159,8 @@ html.dark {
   --color-boton: #f4ecea;
   --color-boton-texto: #170d0e;
   --color-acento: #e2646e;
+  --color-oferta-texto: #ff8a91;
+  --color-oferta-fondo: #3a1418;
 
   --color-ok: #7cc495;
   --color-ok-fondo: #16301f;
@@ -172,14 +180,11 @@ html.dark {
    Para un fondo liso, cambia "fondo-tienda" por "bg-fondo" en src/app/(tienda)/layout.tsx. */
 .fondo-tienda {
   background-color: var(--color-fondo);
-  background-image:
-    radial-gradient(900px 560px at 0% 0%, rgb(155 28 38 / 0.08), transparent 70%),
-    radial-gradient(820px 620px at 100% 22%, rgb(120 20 30 / 0.07), transparent 70%),
-    radial-gradient(760px 560px at 6% 64%, rgb(155 28 38 / 0.06), transparent 70%),
-    radial-gradient(820px 560px at 98% 90%, rgb(120 20 30 / 0.07), transparent 70%),
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cpolygon%20points%3D%2248.0%2C53.0%2048.9%2C59.1%2055.0%2C60.0%2048.9%2C60.9%2048.0%2C67.0%2047.1%2C60.9%2041.0%2C60.0%2047.1%2C59.1%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Cpolygon%20points%3D%22232.0%2C34.0%20232.5%2C37.5%20236.0%2C38.0%20232.5%2C38.5%20232.0%2C42.0%20231.5%2C38.5%20228.0%2C38.0%20231.5%2C37.5%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%22150.0%2C165.0%20150.6%2C169.4%20155.0%2C170.0%20150.6%2C170.6%20150.0%2C175.0%20149.4%2C170.6%20145.0%2C170.0%20149.4%2C169.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.25%22%2F%3E%3Cpolygon%20points%3D%22282.0%2C228.0%20283.0%2C235.0%20290.0%2C236.0%20283.0%2C237.0%20282.0%2C244.0%20281.0%2C237.0%20274.0%2C236.0%20281.0%2C235.0%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%2270.0%2C264.0%2070.5%2C267.5%2074.0%2C268.0%2070.5%2C268.5%2070.0%2C272.0%2069.5%2C268.5%2066.0%2C268.0%2069.5%2C267.5%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22104%22%20r%3D%221.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%22160%22%20r%3D%221.2%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22306%22%20r%3D%221.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2222%22%20r%3D%221%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
-  background-size: auto, auto, auto, auto, 320px 320px;
+  background-image: radial-gradient(1200px 520px at 50% 0%, rgb(155 28 38 / 0.05), transparent 70%);
+  background-repeat: no-repeat;
+}
+html.dark .fondo-tienda {
+  background-image: radial-gradient(1200px 520px at 50% 0%, rgb(155 28 38 / 0.14), transparent 70%);
 }
 
 :focus-visible {

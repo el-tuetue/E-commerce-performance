@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Carrusel } from "@/components/tienda/carrusel";
 import { Destacado } from "@/components/tienda/destacado";
+import { Portada } from "@/components/tienda/portada";
+import { Tiendas } from "@/components/tienda/tiendas";
 import { Vitrina } from "@/components/tienda/vitrina";
 import { TIENDA } from "@/config/tienda";
 import { MARCAS } from "@/lib/datos";
@@ -13,6 +15,10 @@ export default function Inicio() {
   const [vitrina1, ...otrasVitrinas] = TIENDA.vitrinas;
   return (
     <main>
+      {TIENDA.portada ? (
+        <Portada />
+      ) : (
+        <>
       <Carrusel />
 
       <section aria-label="Beneficios" className="mx-auto max-w-[1200px] px-4 pb-8 pt-4 sm:px-6 sm:pb-10 sm:pt-6">
@@ -33,9 +39,11 @@ export default function Inicio() {
           ))}
         </div>
       </section>
+        </>
+      )}
 
       {/* En celular las categorías se deslizan hacia el lado en vez de apilarse. */}
-      <section aria-label="Comprar por categoría" className="mx-auto max-w-[1200px] pb-8 sm:px-6 sm:pb-10">
+      <section aria-label="Comprar por categoría" className={`mx-auto max-w-[1200px] pb-8 sm:px-6 sm:pb-10 ${TIENDA.portada ? "pt-8 sm:pt-10" : ""}`}>
         <div className="sin-barra flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0">
           {TIENDA.categorias.filter((c) => c.enPortada !== false).map((c) => (
             <Link
@@ -93,6 +101,9 @@ export default function Inicio() {
         <Vitrina key={v.id} {...v} />
       ))}
 
+      {TIENDA.sucursales.length > 1 ? (
+        <Tiendas />
+      ) : (
       <section className="mx-auto max-w-[1200px] px-4 pb-10 pt-10 sm:px-6 sm:pb-16 sm:pt-12">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] bg-oscuro p-5 text-white sm:gap-5 sm:rounded-[20px] sm:p-8">
           <div className="flex-[1_1_380px]">
@@ -116,6 +127,7 @@ export default function Inicio() {
           </div>
         </div>
       </section>
+      )}
     </main>
   );
 }

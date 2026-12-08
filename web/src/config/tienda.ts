@@ -37,6 +37,19 @@ export type Slide = {
 
 export type Sucursal = { nombre: string; direccion: string };
 
+// Portada fija con fondo de seda (reemplaza al carrusel de `slides`).
+export type Portada = {
+  eyebrow: string;
+  titulo: string;
+  texto: string;
+  cta: { texto: string; href: string };
+  ctaSecundario: { texto: string; href: string };
+  prueba?: string; // línea pequeña bajo los botones (ej: seguidores en Instagram)
+  favoritos: string[]; // slugs que se muestran al lado del título (en computador)
+};
+
+export type Mayoristas = { titulo: string; texto: string };
+
 export type Beneficio = { icono: LucideIcon; titulo: string; texto: string };
 
 export type Vitrina = {
@@ -71,6 +84,8 @@ export const TIENDA = {
   // Logo: una imagen en /public, o "" para usar las iniciales del nombre.
   // El archivo actual mide 150 px (sacado de Instagram): no mostrarlo a más de 72 px hasta tener el original.
   logo: "/logo.png",
+  // Tema con el que abre la tienda la primera vez ("oscuro" o "claro"); el cliente lo puede cambiar con el botón.
+  temaPorDefecto: "oscuro" as "oscuro" | "claro",
 
   // Franja superior (en celular se muestra la versión corta).
   aviso: {
@@ -103,7 +118,7 @@ export const TIENDA = {
     cobertura: "[COMUNAS DEL GRAN CONCEPCIÓN]",
     preparacion: "[TIEMPO DE PREPARACIÓN]",
   },
-  cuotas: VENTA_WHATSAPP ? "Consulta disponibilidad y medios de pago por WhatsApp" : "Precio referencial · hasta 3 cuotas sin interés",
+  cuotas: VENTA_WHATSAPP ? "Consulta disponibilidad y medios de pago por WhatsApp" : "Paga con débito, crédito o en cuotas con Mercado Pago",
 
   // --- Catálogo ---
   // Un perfume puede estar en varias categorías (ej: "Árabes" y "Hombre").
@@ -121,17 +136,26 @@ export const TIENDA = {
   producto: { singular: "perfume", plural: "perfumes" },
 
   // --- Portada ---
+  // Si existe `portada`, se usa en vez del carrusel (`slides`). Bórrala (null) para volver al carrusel.
+  portada: {
+    eyebrow: "Perfumarte · Concepción",
+    titulo: "Expertos en perfumería",
+    texto: VENTA_WHATSAPP
+      ? "Perfumes originales árabes, de diseñador y de nicho. Consulta por WhatsApp y retira en cualquiera de nuestras tiendas."
+      : "Perfumes originales árabes, de diseñador y de nicho. Compra online y retira gratis en cualquiera de nuestras tiendas.",
+    cta: { texto: "Ver perfumes árabes", href: "/catalogo?filtro=arabe" },
+    ctaSecundario: { texto: "Nuestras tiendas", href: "#tiendas" },
+    prueba: "@perfumarteperfumes · 53 mil seguidores en Instagram",
+    favoritos: ["lattafa-khamrah", "lattafa-yara", "maison-alhambra-salvo"],
+  } as Portada | null,
+
+  // Bloque para revendedores junto a las tiendas. null para no mostrarlo.
+  mayoristas: {
+    titulo: "¿Vendes perfumes?",
+    texto: "Tenemos precios mayoristas en Lattafa, Armaf, Rasasi, Afnan y más. Escríbenos y te enviamos la lista.",
+  } as Mayoristas | null,
+
   slides: [
-    {
-      foto: "/fotos/tienda-oud.jpg",
-      alt: "Vitrina con perfumes árabes, oud y bakhoor",
-      eyebrow: "Expertos en perfumería árabe",
-      titulo: "El arte del oud",
-      texto: "Lattafa, Armaf, Rasasi, Afnan, Orientica y Maison Alhambra: originales, intensos y a muy buen precio.",
-      cta: "Ver perfumes árabes",
-      href: "/catalogo?filtro=arabe",
-      lado: "left",
-    },
     {
       foto: "/fotos/banner-million.jpg",
       alt: "Frasco dorado de Rabanne 1 Million Parfum",
@@ -167,7 +191,7 @@ export const TIENDA = {
   vitrinas: [
     {
       id: "titulo-arabes",
-      eyebrow: "Nuestra especialidad",
+      eyebrow: "",
       titulo: "Los árabes más pedidos",
       texto: "Intensos, duraderos y a muy buen precio. Si no sabes por cuál partir, empieza por estos.",
       slugs: ["lattafa-khamrah", "lattafa-yara", "maison-alhambra-salvo", "orientica-royal-amber"],
@@ -176,8 +200,8 @@ export const TIENDA = {
     },
     {
       id: "titulo-disenador",
-      eyebrow: "También de diseñador",
-      titulo: "Clásicos que nunca fallan",
+      eyebrow: "",
+      titulo: "Clásicos de diseñador",
       texto: "Dior, Chanel, YSL y Rabanne, originales y con stock real.",
       slugs: ["chanel-coco-mademoiselle", "dior-sauvage", "ysl-black-opium", "rabanne-1-million"],
       href: "/catalogo?filtro=disenador",

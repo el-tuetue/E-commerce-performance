@@ -2,6 +2,7 @@
 
 ## Rama `perfumarte` (este cliente)
 Esta rama adapta la plantilla a **Perfumarte** (Concepción, @perfumarteperfumes): logo negro con seda rojo vino, colores negro y rojo vino (`globals.css`), tiendas en `TIENDA.sucursales` (el carrito deja elegir dónde retirar y el pie las lista), árabes como categoría principal y 2 productos extra (Maison Alhambra Salvo, Orientica Royal Amber, con ilustraciones). Publicada en el proyecto de Vercel `perfumarte-prototipo`. La rama `main` sigue siendo LA Perfumes. Datos sacados de Instagram: confirmar direcciones, horario y WhatsApp con el cliente.
+Diseño propio (tras revisión de UI): portada fija con seda roja dibujada en SVG (`components/tienda/portada.tsx`, textos en `TIENDA.portada`; si es null vuelve el carrusel), sección de tiendas con "Cómo llegar" y bloque mayoristas (`tiendas.tsx`, `TIENDA.mayoristas`), tarjetas sobrias con cinta "Oferta" (precio anterior en `precioAntes` de la variante; ejemplos: Yara y 1 Million) y **modo oscuro por defecto** (`TIENDA.temaPorDefecto`).
 
 ## Qué es
 Prototipo de tienda online + sistema de caja para la perfumería **LA Perfumes** (perfumes de diseñador y árabes). Antes se usó para otra perfumería (Nube Aromática, que no siguió); esa versión está en el historial de git. Está construida sobre una **plantilla genérica**: todo lo propio de la perfumería vive en la configuración y los datos, no en los componentes. Así la misma base sirve para otro rubro cambiando `tienda.ts`, `datos.ts`, colores e imágenes.

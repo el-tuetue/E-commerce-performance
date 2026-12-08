@@ -8,6 +8,7 @@ export type Variante = {
   id: string; // ej: "sauvage-100"
   nombre: string; // lo que elige el cliente: tamaño, talla, color… (ej: "100 ml", "Talla M")
   precio: number;
+  precioAntes?: number; // si existe, la variante está en oferta (se muestra tachado y con la cinta "Oferta")
   codigo: string; // código de barras
   minimo: number; // con esta cantidad o menos aparece en "Por reponer"
 };
@@ -96,7 +97,7 @@ export const PRODUCTOS: Producto[] = [
     atributos: notas("Orquídea, heliotropo, mandarina", "Acorde gourmand, frutas tropicales", "Vainilla, almizcle, sándalo", "Emiratos Árabes Unidos"),
     online: true,
     caja: true,
-    variantes: [{ id: "yara-100", nombre: "100 ml", precio: 32990, codigo: "7800001000222", minimo: 3 }],
+    variantes: [{ id: "yara-100", nombre: "100 ml", precio: 32990, precioAntes: 39990, codigo: "7800001000222", minimo: 3 }],
   },
   {
     slug: "armaf-club-de-nuit-intense",
@@ -305,7 +306,7 @@ export const PRODUCTOS: Producto[] = [
     atributos: notas("Mandarina, menta", "Canela, rosa", "Cuero, ámbar", "España"),
     online: true,
     caja: true,
-    variantes: [{ id: "million-100", nombre: "100 ml", precio: 99990, codigo: "7800001000048", minimo: 2 }],
+    variantes: [{ id: "million-100", nombre: "100 ml", precio: 99990, precioAntes: 119990, codigo: "7800001000048", minimo: 2 }],
   },
   {
     slug: "armani-acqua-di-gio",

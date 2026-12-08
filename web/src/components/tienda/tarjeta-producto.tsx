@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 import { formatoPrecio, nombreVariante, variantePrincipal, type Producto } from "@/lib/datos";
 import { useDemo } from "@/lib/demo-store";
 import { VENTA_WHATSAPP } from "@/config/tienda";
@@ -15,22 +16,21 @@ export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; 
   const stockPrincipal = stockDe(principal.id);
   const agotado = stockTotal === 0;
   const enCarrito = (estado.carrito[principal.id] ?? 0) > 0;
-  const minimo = Math.min(...producto.variantes.map((v) => v.precio));
+
+  // Precio más bajo y, si esa opción está en oferta, su precio anterior.
+  const masBarata = producto.variantes.reduce((a, b) => (b.precio < a.precio ? b : a));
+  const antes = masBarata.precioAntes;
+  const descuento = antes ? Math.round((1 - masBarata.precio / antes) * 100) : 0;
   // "Desde" solo si las opciones tienen precios distintos.
   const varios = new Set(producto.variantes.map((v) => v.precio)).size > 1;
 
-  let badge = producto.nuevo ? "Nuevo" : producto.badge;
-  let badgeClase = "bg-oscuro text-white";
-  if (agotado) {
-    badge = "Agotado";
-    badgeClase = "border border-error bg-superficie text-error";
-  } else if (stockTotal === 1) {
-    badge = "Última unidad";
-    badgeClase = "bg-alerta-fondo text-alerta";
-  } else if (stockTotal === 2) {
-    badge = "Quedan 2";
-    badgeClase = "bg-alerta-fondo text-alerta";
-  }
+  const etiqueta = agotado ? "Agotado" : producto.nuevo ? "Nuevo" : producto.badge;
+
+  const stock = agotado
+    ? { txt: "Sin stock por ahora", clase: "text-gris" }
+    : stockTotal <= 2
+      ? { txt: stockTotal === 1 ? "Última unidad" : "Últimas 2 unidades", clase: "text-alerta" }
+      : { txt: "Disponible en tienda", clase: "text-ok" };
 
   const agregar = () => {
     if (stockPrincipal === 0) return;
@@ -42,45 +42,69 @@ export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; 
 
   return (
     <article
-      className="group animate-subir flex flex-col overflow-hidden rounded-2xl border border-borde bg-superficie transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(16,17,20,.12)]"
+      className="group animate-subir flex flex-col overflow-hidden rounded-xl border border-borde bg-superficie shadow-[0_1px_2px_rgba(20,10,10,.05)] transition duration-300 hover:border-borde-fuerte hover:shadow-[0_14px_30px_rgba(20,10,10,.12)]"
       style={{ animationDelay: `${indice * 0.05}s` }}
     >
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-crema sm:aspect-[4/5]">
+      <Link href={href} className="relative block aspect-[4/5] overflow-hidden bg-crema">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={producto.foto}
           alt={`${producto.marca} ${producto.nombre}`}
           loading="lazy"
-          className={`size-full object-cover transition duration-700 group-hover:scale-105 ${agotado ? "opacity-75 grayscale-[0.7]" : ""}`}
+          className={`size-full object-cover transition duration-500 group-hover:scale-[1.03] ${agotado ? "opacity-70 grayscale-[0.8]" : ""}`}
         />
-        {producto.avisoFoto && (
-          <span className="absolute bottom-2 right-2 rounded-full bg-white/85 px-2 py-0.5 text-[10px] text-gris sm:bottom-3 sm:right-3 sm:text-[11px]">
-            {producto.avisoFoto}
+        {etiqueta && (
+          <span
+            className={`absolute left-0 top-3 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[1.5px] sm:text-[11px] ${
+              agotado ? "bg-superficie text-gris" : "bg-oscuro text-white"
+            }`}
+          >
+            {etiqueta}
           </span>
         )}
-        {badge && (
-          <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-xs ${badgeClase}`}>{badge}</span>
+        {antes && !agotado && (
+          <>
+            <span className="sr-only">En oferta</span>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-10 top-4 w-36 rotate-45 bg-oferta py-1 text-center text-[11px] font-bold uppercase tracking-[2.5px] text-white shadow-[0_2px_6px_rgba(0,0,0,.25)]"
+            >
+              Oferta
+            </span>
+          </>
+        )}
+        {producto.avisoFoto && (
+          <span className="absolute bottom-2 left-2 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90">{producto.avisoFoto}</span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-1 p-3 sm:gap-1.5 sm:px-[18px] sm:pb-[18px] sm:pt-4">
-        <p className="text-[11px] uppercase tracking-[1.2px] text-gris sm:text-xs">{producto.marca}</p>
-        <Link href={href} className="font-serif text-[19px] font-semibold leading-tight text-tinta sm:text-2xl">
+
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <p className="text-[11px] font-semibold uppercase tracking-[1.4px] text-gris">{producto.marca}</p>
+        <Link href={href} className="mt-0.5 line-clamp-2 text-[15px] font-semibold leading-snug text-tinta hover:text-acento sm:text-base">
           {producto.nombre}
         </Link>
-        <p className="text-xs text-gris sm:text-sm">
-          {producto.resumen}
-        </p>
-        <div className="mt-auto flex flex-col gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-3">
-          <span className="text-base font-semibold sm:text-lg">
-            {varios && <span className="text-xs font-normal text-gris sm:text-sm">Desde </span>}
-            {formatoPrecio(minimo)}
+        <p className="mt-0.5 text-xs text-gris sm:text-[13px]">{producto.resumen}</p>
+
+        <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          {antes && <span className="text-[13px] text-gris line-through">{formatoPrecio(antes)}</span>}
+          <span className={`text-lg font-bold leading-tight ${antes ? "text-oferta-texto" : "text-tinta"}`}>
+            {varios && <span className="text-xs font-normal text-gris">Desde </span>}
+            {formatoPrecio(masBarata.precio)}
           </span>
+          {antes && <span className="rounded bg-oferta-fondo px-1.5 py-0.5 text-[11px] font-bold text-oferta-texto">-{descuento}%</span>}
+        </div>
+        <p className={`mt-1 flex items-center gap-1.5 text-xs ${stock.clase}`}>
+          <span aria-hidden className="size-1.5 rounded-full bg-current" />
+          {stock.txt}
+        </p>
+
+        <div className="mt-auto pt-3">
           {VENTA_WHATSAPP && !agotado ? (
-            <BotonWhatsApp producto={producto} variante={principal} texto="Consultar" className="h-11 w-full px-4 text-sm sm:w-auto" />
+            <BotonWhatsApp producto={producto} variante={principal} texto="Consultar" className="h-11 w-full px-4 text-sm" />
           ) : stockPrincipal === 0 && !agotado ? (
             <Link
               href={href}
-              className="inline-flex h-11 items-center justify-center rounded-[10px] border border-marca bg-superficie px-4 text-sm font-medium text-marca"
+              className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-borde-fuerte text-sm font-medium text-tinta no-underline hover:border-marca"
             >
               Ver opciones
             </Link>
@@ -89,15 +113,25 @@ export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; 
               type="button"
               onClick={agregar}
               disabled={agotado}
-              className={`h-11 w-full rounded-[10px] border px-4 text-sm font-medium transition-colors sm:w-auto ${
+              className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors ${
                 agotado
-                  ? "cursor-not-allowed border-linea bg-linea text-gris"
+                  ? "cursor-not-allowed bg-linea text-gris"
                   : enCarrito
-                    ? "border-marca bg-superficie text-marca"
-                    : "border-marca bg-marca text-sobre-marca hover:bg-marca-oscuro"
+                    ? "border border-marca bg-marca-suave text-marca"
+                    : "border border-borde-fuerte bg-superficie text-tinta hover:border-marca hover:bg-marca hover:text-sobre-marca"
               }`}
             >
-              {agotado ? "Sin stock" : enCarrito ? "Agregar otro" : "Agregar"}
+              {!agotado && <ShoppingBag className="size-4" aria-hidden />}
+              {agotado ? (
+                "Sin stock"
+              ) : enCarrito ? (
+                "Agregar otro"
+              ) : (
+                <>
+                  <span className="sm:hidden">Agregar</span>
+                  <span className="hidden sm:inline">Agregar al carrito</span>
+                </>
+              )}
             </button>
           )}
         </div>

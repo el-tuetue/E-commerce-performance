@@ -46,8 +46,8 @@ function Detalle({ producto }: { producto: Producto }) {
         ? "Agotada esta opción"
         : "Agotado"
       : stock <= 2
-        ? `Quedan ${stock} ${stock === 1 ? "unidad" : "unidades"} en el local`
-        : `Disponible · ${stock} unidades en el local`;
+        ? `Últimas ${stock === 1 ? "unidad" : `${stock} unidades`} disponibles`
+        : "Disponible en tienda";
   const stockColor = stock === 0 ? "text-error" : stock <= 2 ? "text-alerta" : "text-ok";
 
   const agregar = (irAlCarrito: boolean) => {
@@ -95,7 +95,13 @@ function Detalle({ producto }: { producto: Producto }) {
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3">
-            <p className="text-[28px] font-semibold sm:text-[34px]">{formatoPrecio(v.precio)}</p>
+            {v.precioAntes && (
+              <span className="rounded bg-oferta px-2 py-1 text-xs font-bold uppercase tracking-[1.5px] text-white">
+                Oferta -{Math.round((1 - v.precio / v.precioAntes) * 100)}%
+              </span>
+            )}
+            <p className={`text-[28px] font-semibold sm:text-[34px] ${v.precioAntes ? "text-oferta-texto" : ""}`}>{formatoPrecio(v.precio)}</p>
+            {v.precioAntes && <p className="text-lg text-gris line-through">{formatoPrecio(v.precioAntes)}</p>}
             <p className="text-sm text-gris">{TIENDA.cuotas}</p>
           </div>
 

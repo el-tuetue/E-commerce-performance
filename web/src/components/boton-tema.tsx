@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { TIENDA } from "@/config/tienda";
 
 // Modo claro / oscuro. La elección se guarda en el navegador (localStorage "tema")
 // y un script en src/app/layout.tsx la aplica antes de dibujar la página, para que no parpadee.
@@ -47,4 +48,5 @@ export function BotonTema({ className = "" }: { className?: string }) {
 }
 
 // Script que va en <head>: aplica el tema guardado antes de que se vea la página.
-export const SCRIPT_TEMA = `try{if(localStorage.getItem("tema")==="oscuro")document.documentElement.classList.add("dark")}catch(e){}`;
+// Si la persona nunca eligió, se usa TIENDA.temaPorDefecto.
+export const SCRIPT_TEMA = `(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(t==="oscuro"||(!t&&${JSON.stringify(TIENDA.temaPorDefecto)}==="oscuro"))document.documentElement.classList.add("dark")})()`;

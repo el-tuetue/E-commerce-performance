@@ -22,7 +22,7 @@ export function Encabezado() {
 
   return (
     <>
-      <div className="bg-marca px-4 py-1.5 text-center text-xs text-sobre-marca sm:py-2 sm:text-[13px]">
+      <div className="bg-oscuro px-4 py-1.5 text-center text-xs text-niebla sm:py-2 sm:text-[13px]">
         <span className="sm:hidden">{TIENDA.aviso.corto}</span>
         <span className="hidden sm:inline">{TIENDA.aviso.largo}</span>
       </div>
