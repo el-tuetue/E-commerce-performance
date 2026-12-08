@@ -54,7 +54,15 @@ export type Mayoristas = { titulo: string; texto: string };
 // destacado: el rango que aparece elegido al entrar.
 export type Presupuesto = { id: string; nombre: string; texto: string; min: number; max?: number; destacado?: boolean };
 
-export type Beneficio = { icono: LucideIcon; titulo: string; texto: string };
+// Cada beneficio tiene su página en /informacion/[id] (la franja de la portada lleva ahí).
+// mapa: true muestra el mapa con las tiendas (TIENDA.sucursales).
+export type Beneficio = {
+  id: string;
+  icono: LucideIcon;
+  titulo: string;
+  texto: string;
+  detalle: { intro: string; puntos: string[]; mapa?: boolean };
+};
 
 export type Vitrina = {
   id: string;
@@ -149,7 +157,7 @@ export const TIENDA = {
       ? "Perfumes originales árabes, de diseñador y de nicho. Consulta por WhatsApp y retira en cualquiera de nuestras tiendas."
       : "Perfumes originales árabes, de diseñador y de nicho. Compra online y retira gratis en cualquiera de nuestras tiendas.",
     cta: { texto: "Ver perfumes árabes", href: "/catalogo?filtro=arabe" },
-    ctaSecundario: { texto: "Nuestras tiendas", href: "#tiendas" },
+    ctaSecundario: { texto: "Nuestras tiendas", href: "/informacion/tiendas" },
     prueba: "@perfumarteperfumes · 53 mil seguidores en Instagram",
     favoritos: ["lattafa-khamrah", "lattafa-yara", "maison-alhambra-salvo"],
   } as Portada | null,
@@ -192,12 +200,75 @@ export const TIENDA = {
   ] as Slide[],
 
   beneficios: [
-    { icono: ShieldCheck, titulo: "100% originales", texto: "Los mismos perfumes que vendemos en nuestras tiendas." },
-    { icono: Store, titulo: "Tiendas en Concepción", texto: VENTA_WHATSAPP ? "Reserva por WhatsApp y retira en la tienda que te quede más cerca." : "Compra online y retira gratis en la tienda que te quede más cerca." },
-    { icono: Truck, titulo: "Despacho a domicilio", texto: "Cobertura: [COMUNAS DE DESPACHO]." },
+    {
+      id: "originales",
+      icono: ShieldCheck,
+      titulo: "100% originales",
+      texto: "Los mismos perfumes que vendemos en nuestras tiendas.",
+      detalle: {
+        intro: "Somos expertos en perfumería: todo lo que vendemos, online o en tienda, es original y viene sellado de fábrica.",
+        puntos: [
+          "Trabajamos con importadores y distribuidores de cada marca.",
+          "Los perfumes llegan sellados, con su caja y código de lote.",
+          "Puedes venir a cualquiera de nuestras tiendas a probarlos antes de comprar.",
+          "Cada compra va con su boleta.",
+        ],
+      },
+    },
+    {
+      id: "tiendas",
+      icono: Store,
+      titulo: "Tiendas en Concepción",
+      texto: VENTA_WHATSAPP ? "Reserva por WhatsApp y retira en la tienda que te quede más cerca." : "Compra online y retira gratis en la tienda que te quede más cerca.",
+      detalle: {
+        intro: VENTA_WHATSAPP
+          ? "Tenemos tiendas en el centro de Concepción. Reserva por WhatsApp y retira en la que te quede más cerca."
+          : "Tenemos tiendas en el centro de Concepción. Compra online y retira gratis en la que te quede más cerca, o ven a probar los perfumes.",
+        puntos: [],
+        mapa: true,
+      },
+    },
+    {
+      id: "despacho",
+      icono: Truck,
+      titulo: "Despacho a domicilio",
+      texto: "Cobertura: [COMUNAS DE DESPACHO].",
+      detalle: {
+        intro: "Te llevamos tu perfume a la puerta de tu casa, bien embalado.",
+        puntos: [
+          "Cobertura: [COMUNAS DEL GRAN CONCEPCIÓN].",
+          "Costo desde $3.990 (se calcula al finalizar la compra).",
+          "Preparamos tu pedido en [TIEMPO DE PREPARACIÓN] y te avisamos cuando salga.",
+          "¿Prefieres no esperar? Retira gratis en cualquiera de nuestras tiendas.",
+        ],
+      },
+    },
     VENTA_WHATSAPP
-      ? { icono: MessageCircle, titulo: "Atención por WhatsApp", texto: "Te asesoramos y coordinamos el pago y el retiro." }
-      : { icono: CreditCard, titulo: "Pago seguro", texto: "Débito y crédito con Mercado Pago." },
+      ? {
+          id: "whatsapp",
+          icono: MessageCircle,
+          titulo: "Atención por WhatsApp",
+          texto: "Te asesoramos y coordinamos el pago y el retiro.",
+          detalle: {
+            intro: "Escríbenos por WhatsApp: te ayudamos a elegir y coordinamos el pago y la entrega.",
+            puntos: ["Te recomendamos según el gusto de quien lo va a usar.", "Te confirmamos el stock al momento.", "Coordinamos retiro en tienda o despacho."],
+          },
+        }
+      : {
+          id: "pago",
+          icono: CreditCard,
+          titulo: "Pago seguro",
+          texto: "Débito y crédito con Mercado Pago.",
+          detalle: {
+            intro: "Pagas con Mercado Pago, una de las plataformas de pago más usadas en Chile. Nosotros nunca vemos los datos de tu tarjeta.",
+            puntos: [
+              "Tarjetas de débito y crédito.",
+              "Cuotas con tu tarjeta de crédito.",
+              "Pago protegido: si algo sale mal, Mercado Pago te ayuda a recuperar tu dinero.",
+              "Recibes la confirmación de tu compra al instante.",
+            ],
+          },
+        },
   ] as Beneficio[],
 
   vitrinas: [

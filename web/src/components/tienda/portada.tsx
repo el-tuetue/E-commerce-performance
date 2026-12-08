@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { TIENDA } from "@/config/tienda";
 import { PRODUCTOS, formatoPrecio } from "@/lib/datos";
 
@@ -116,11 +116,18 @@ export function Portada() {
         )}
 
         {/* Beneficios en una franja de texto, sin tarjetas. */}
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-sm text-white/75 lg:col-span-2">
-          {TIENDA.beneficios.map((b, i) => (
-            <li key={b.titulo} className="flex items-center gap-6">
-              {i > 0 && <span aria-hidden className="hidden h-3.5 w-px bg-white/25 sm:block" />}
-              {b.titulo}
+        {/* Cada beneficio lleva a su página con más detalle. */}
+        <ul className="grid grid-cols-2 gap-2 border-t border-white/15 pt-5 sm:flex sm:flex-wrap lg:col-span-2">
+          {TIENDA.beneficios.map(({ id, icono: Icono, titulo }) => (
+            <li key={id}>
+              <Link
+                href={`/informacion/${id}`}
+                className="group flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 py-1.5 pl-3 pr-3 text-[13px] font-medium leading-tight sm:pr-2.5 text-white/90 no-underline transition-colors hover:border-white/60 hover:bg-white/10 hover:text-white sm:text-sm"
+              >
+                <Icono className="size-4 shrink-0 text-[#eba3a9]" aria-hidden />
+                <span>{titulo}</span>
+                <ChevronRight className="ml-auto hidden size-4 shrink-0 opacity-60 sm:block transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </Link>
             </li>
           ))}
         </ul>

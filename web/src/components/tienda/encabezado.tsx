@@ -14,7 +14,7 @@ const MENU = [
     .filter((c) => c.enPortada !== false)
     .map((c) => ({ href: `/catalogo?filtro=${c.id}`, texto: c.nombre, destacado: c.id === TIENDA.categoriaDestacada })),
   { href: "/catalogo", texto: "Ver todo", destacado: false },
-  ...(TIENDA.sucursales.length > 1 ? [{ href: "/#tiendas", texto: "Tiendas", destacado: false }] : []),
+  ...(TIENDA.sucursales.length > 1 ? [{ href: "/informacion/tiendas", texto: "Tiendas", destacado: false }] : []),
   ...(TIENDA.mayoristas ? [{ href: "/#mayoristas", texto: "Mayoristas", destacado: false }] : []),
 ];
 
