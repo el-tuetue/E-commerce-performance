@@ -1,5 +1,9 @@
 import { Emblema } from "@/components/logo";
 import { TIENDA } from "@/config/tienda";
+import { linkMapa } from "@/lib/filtros";
+import { linkWhatsApp } from "@/lib/whatsapp";
+
+const LINK = "text-gris underline-offset-2 hover:text-marca hover:underline";
 
 export function Pie() {
   const { contacto } = TIENDA;
@@ -18,7 +22,11 @@ export function Pie() {
           {TIENDA.sucursales.length > 1 ? (
             <ul className="text-gris">
               {TIENDA.sucursales.map((s) => (
-                <li key={s.direccion}>{s.direccion}</li>
+                <li key={s.direccion}>
+                  <a href={linkMapa(s.direccion)} target="_blank" rel="noopener noreferrer" className={LINK}>
+                    {s.direccion}
+                  </a>
+                </li>
               ))}
               <li>{contacto.horario}</li>
             </ul>
@@ -32,15 +40,34 @@ export function Pie() {
         </div>
         <div>
           <p className="mb-1 font-semibold sm:mb-2">Contacto</p>
-          <p className="text-gris">
-            WhatsApp {contacto.whatsapp}
-            <br />
-            Instagram {contacto.instagram}
-          </p>
+          <ul>
+            <li>
+              <a href={contacto.whatsappUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                WhatsApp {contacto.whatsapp}
+              </a>
+            </li>
+            <li>
+              <a href={contacto.instagramUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                Instagram {contacto.instagram}
+              </a>
+            </li>
+          </ul>
         </div>
         <div className="col-span-2 lg:col-span-1">
           <p className="mb-1 font-semibold sm:mb-2">Ayuda</p>
-          <p className="text-gris">Cambios y devoluciones · Seguimiento de pedido</p>
+          <ul>
+            {[
+              ["Cambios y devoluciones", `Hola ${TIENDA.nombre}, quiero hacer un cambio o devolución.`],
+              ["Seguimiento de pedido", `Hola ${TIENDA.nombre}, quiero saber el estado de mi pedido.`],
+              ["Precios mayoristas", `Hola ${TIENDA.nombre}, quiero información de precios mayoristas.`],
+            ].map(([texto, mensaje]) => (
+              <li key={texto}>
+                <a href={linkWhatsApp(mensaje)} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  {texto}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       {TIENDA.creditosFotos ? (

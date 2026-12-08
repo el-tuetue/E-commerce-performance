@@ -1,12 +1,11 @@
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { TIENDA } from "@/config/tienda";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { linkMapa as mapa } from "@/lib/filtros";
 
 // Tiendas físicas (TIENDA.sucursales) y, si existe, el bloque para mayoristas.
 export function Tiendas() {
   const { sucursales, mayoristas, contacto } = TIENDA;
-  const mapa = (direccion: string) =>
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${TIENDA.nombre} ${direccion}`)}`;
 
   return (
     <section id="tiendas" aria-labelledby="titulo-tiendas" className="mx-auto max-w-[1200px] scroll-mt-28 px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-16">
@@ -44,7 +43,7 @@ export function Tiendas() {
         </div>
 
         {mayoristas && (
-          <div className="flex flex-col justify-between gap-6 rounded-2xl bg-oscuro p-6 text-white sm:p-8">
+          <div id="mayoristas" className="flex scroll-mt-28 flex-col justify-between gap-6 rounded-2xl bg-oscuro p-6 text-white sm:p-8">
             <div>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[2.5px] text-claro">Mayoristas</p>
               <h3 className="font-serif text-[28px] font-semibold leading-tight sm:text-[34px]">{mayoristas.titulo}</h3>

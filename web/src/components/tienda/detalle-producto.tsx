@@ -92,6 +92,14 @@ function Detalle({ producto }: { producto: Producto }) {
             <p className="mb-1.5 text-[13px] uppercase tracking-[1.5px] text-gris">{producto.marca}</p>
             <h1 className="mb-2 font-serif text-[38px] font-semibold leading-none sm:text-[52px]">{producto.nombre}</h1>
             <p className="text-gris">{producto.resumen}</p>
+            {producto.inspiradoEn && (
+              <p className="mt-1 text-gris">
+                Inspirado en{" "}
+                <Link href={`/catalogo?q=${encodeURIComponent(producto.inspiradoEn)}`} className="font-medium text-tinta underline underline-offset-2 hover:text-acento">
+                  {producto.inspiradoEn}
+                </Link>
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3">
@@ -228,9 +236,16 @@ function Detalle({ producto }: { producto: Producto }) {
           {producto.caracteristicas.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {producto.caracteristicas.map((c) => (
-                <li key={c} className="inline-flex items-center gap-1.5 rounded-full bg-marca-suave px-3 py-1.5 text-[13px] text-marca">
-                  <Check className="size-3.5" strokeWidth={2.6} aria-hidden />
-                  {c}
+                <li key={c}>
+                  {/* Cada etiqueta busca otros perfumes con la misma característica. */}
+                  <Link
+                    href={`/catalogo?q=${encodeURIComponent(c)}`}
+                    title={`Ver más perfumes: ${c}`}
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-marca-suave px-3 py-1.5 text-[13px] text-marca no-underline transition-colors hover:bg-marca hover:text-sobre-marca"
+                  >
+                    <Check className="size-3.5" strokeWidth={2.6} aria-hidden />
+                    {c}
+                  </Link>
                 </li>
               ))}
             </ul>

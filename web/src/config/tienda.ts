@@ -50,6 +50,10 @@ export type Portada = {
 
 export type Mayoristas = { titulo: string; texto: string };
 
+// Atajos "Encuentra tu perfume" de la portada (también filtran el catálogo: ?precio= y ?aroma=).
+export type Presupuesto = { id: string; nombre: string; min: number; max?: number };
+export type Aroma = { id: string; nombre: string; claves: string[] }; // claves: se buscan en las etiquetas del producto
+
 export type Beneficio = { icono: LucideIcon; titulo: string; texto: string };
 
 export type Vitrina = {
@@ -102,6 +106,7 @@ export const TIENDA = {
     whatsapp: "[NÚMERO]",
     whatsappUrl: "https://wa.me/", // ej: https://wa.me/56912345678
     instagram: "@perfumarteperfumes",
+    instagramUrl: "https://www.instagram.com/perfumarteperfumes/",
   },
 
   // Tiendas donde se puede retirar (sacadas del Instagram de la tienda; confirmar con el cliente).
@@ -148,6 +153,21 @@ export const TIENDA = {
     prueba: "@perfumarteperfumes · 53 mil seguidores en Instagram",
     favoritos: ["lattafa-khamrah", "lattafa-yara", "maison-alhambra-salvo"],
   } as Portada | null,
+
+  presupuestos: [
+    { id: "hasta-30", nombre: "Hasta $30.000", min: 0, max: 30000 },
+    { id: "30-60", nombre: "$30.000 a $60.000", min: 30000, max: 60000 },
+    { id: "60-120", nombre: "$60.000 a $120.000", min: 60000, max: 120000 },
+    { id: "mas-120", nombre: "Más de $120.000", min: 120000 },
+  ] as Presupuesto[],
+
+  aromas: [
+    { id: "dulces", nombre: "Dulces y ámbar", claves: ["ámbar", "gourmand", "vainilla"] },
+    { id: "amaderados", nombre: "Amaderados y oud", claves: ["amader", "oud"] },
+    { id: "especiados", nombre: "Especiados", claves: ["especiad", "oriental"] },
+    { id: "florales", nombre: "Florales", claves: ["floral", "chipre"] },
+    { id: "frescos", nombre: "Frescos", claves: ["fresc", "acuátic", "cítric", "verde", "fougère"] },
+  ] as Aroma[],
 
   // Bloque para revendedores junto a las tiendas. null para no mostrarlo.
   mayoristas: {

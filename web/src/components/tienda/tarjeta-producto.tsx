@@ -84,6 +84,11 @@ export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; 
           {producto.nombre}
         </Link>
         <p className="mt-0.5 text-xs text-gris sm:text-[13px]">{producto.resumen}</p>
+        {producto.inspiradoEn && (
+          <p className="mt-0.5 line-clamp-1 text-xs text-gris sm:text-[13px]">
+            Inspirado en <span className="font-medium text-tinta">{producto.inspiradoEn}</span>
+          </p>
+        )}
 
         <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           {antes && <span className="text-[13px] text-gris line-through">{formatoPrecio(antes)}</span>}

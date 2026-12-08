@@ -21,6 +21,7 @@ export type Producto = {
   marca: string;
   categorias: string[]; // ids de categorías de src/config/tienda.ts (la primera es la principal)
   resumen: string; // línea corta bajo el nombre (ej: "Eau de Parfum · 100 ml")
+  inspiradoEn?: string; // perfume conocido al que se parece (muy buscado en los árabes)
   foto: string;
   creditoFoto?: string;
   avisoFoto?: string; // etiqueta sobre la foto en la tarjeta (ej: "Ilustración")
@@ -53,6 +54,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Lattafa",
     categorias: ["arabe", "unisex"],
     resumen: "Eau de Parfum · 100 ml",
+    inspiradoEn: "Kilian Angels' Share",
     foto: "/fotos/ilustraciones/lattafa-khamrah.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",
@@ -71,6 +73,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Lattafa",
     categorias: ["arabe", "hombre"],
     resumen: "Eau de Parfum · 100 ml",
+    inspiradoEn: "Dior Sauvage Elixir",
     foto: "/fotos/ilustraciones/lattafa-asad.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",
@@ -105,6 +108,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Armaf",
     categorias: ["arabe", "hombre"],
     resumen: "Eau de Toilette · 105 ml",
+    inspiradoEn: "Creed Aventus",
     foto: "/fotos/ilustraciones/armaf-club-de-nuit.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",
@@ -122,6 +126,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Al Haramain",
     categorias: ["arabe", "unisex"],
     resumen: "Eau de Parfum · 60 / 120 ml",
+    inspiradoEn: "Xerjoff Erba Pura",
     foto: "/fotos/ilustraciones/al-haramain-amber-oud.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",
@@ -141,6 +146,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Afnan",
     categorias: ["arabe", "hombre"],
     resumen: "Eau de Parfum · 100 ml",
+    inspiradoEn: "Jean Paul Gaultier Ultra Male",
     foto: "/fotos/ilustraciones/afnan-9pm.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",
@@ -192,6 +198,7 @@ export const PRODUCTOS: Producto[] = [
     marca: "Maison Alhambra",
     categorias: ["arabe", "hombre"],
     resumen: "Eau de Parfum · 100 ml",
+    inspiradoEn: "Dior Sauvage",
     foto: "/fotos/ilustraciones/maison-alhambra-salvo.svg",
     creditoFoto: ILUSTRACION,
     avisoFoto: "Ilustración",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Carrusel } from "@/components/tienda/carrusel";
 import { Destacado } from "@/components/tienda/destacado";
+import { Encuentra } from "@/components/tienda/encuentra";
 import { Portada } from "@/components/tienda/portada";
 import { Tiendas } from "@/components/tienda/tiendas";
 import { Vitrina } from "@/components/tienda/vitrina";
@@ -71,23 +72,38 @@ export default function Inicio() {
         </div>
       </section>
 
+      <Encuentra />
+
       <section
         id="marcas"
         aria-label={`Marcas: ${MARCAS.join(", ")}`}
         className="scroll-mt-28 overflow-hidden border-y border-acento/40 bg-oscuro py-4 sm:py-6"
       >
-        <div className="flex w-max animate-marquesina hover:[animation-play-state:paused]" aria-hidden>
+        {/* Cada marca lleva al catálogo filtrado. Se detiene al pasar el mouse o al navegar con teclado. */}
+        <div className="flex w-max animate-marquesina hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
           {[0, 1].map((k) => (
             <div
               key={k}
-              className="flex items-center gap-10 whitespace-nowrap pr-10 font-serif text-xl font-semibold text-claro sm:gap-16 sm:pr-16 sm:text-[26px]"
+              aria-hidden={k === 1 ? true : undefined}
+              className="flex items-center gap-6 whitespace-nowrap pr-6 font-serif text-xl font-semibold text-claro sm:gap-10 sm:pr-10 sm:text-[26px]"
             >
-              {marcas.map((m, i) => (
-                <span key={i} className="inline-flex items-center gap-10 sm:gap-16">
-                  {m}
-                  <span aria-hidden className="text-xs text-acento">✦</span>
-                </span>
-              ))}
+              {marcas.map((m, i) => {
+                // Solo la primera vuelta se puede alcanzar con teclado o lector de pantalla.
+                const accesible = k === 0 && i < MARCAS.length;
+                return (
+                  <span key={i} className="inline-flex items-center gap-6 sm:gap-10">
+                    <Link
+                      href={`/catalogo?marca=${encodeURIComponent(m)}`}
+                      tabIndex={accesible ? undefined : -1}
+                      aria-hidden={accesible ? undefined : true}
+                      className="rounded-md px-2 py-1.5 text-claro no-underline transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      {m}
+                    </Link>
+                    <span aria-hidden className="text-xs text-acento">✦</span>
+                  </span>
+                );
+              })}
             </div>
           ))}
         </div>

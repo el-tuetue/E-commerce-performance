@@ -73,7 +73,19 @@ export function Portada() {
               {p.ctaSecundario.texto}
             </Link>
           </div>
-          {p.prueba && <p className="mt-5 text-sm text-white/60">{p.prueba}</p>}
+          {p.prueba &&
+            (TIENDA.contacto.instagramUrl ? (
+              <a
+                href={TIENDA.contacto.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-block text-sm text-white/60 underline-offset-4 hover:text-white hover:underline"
+              >
+                {p.prueba}
+              </a>
+            ) : (
+              <p className="mt-5 text-sm text-white/60">{p.prueba}</p>
+            ))}
         </div>
 
         {favoritos.length > 0 && (

@@ -2,10 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { TIENDA } from "@/config/tienda";
 import type { Producto } from "@/lib/datos";
 import { useDemo } from "@/lib/demo-store";
+import { pasaAroma, pasaMarca, pasaPrecio, textoBusqueda } from "@/lib/filtros";
 import { TarjetaProducto } from "./tarjeta-producto";
 
 // "todos" o el id de una categoría (se definen en src/config/tienda.ts).
@@ -23,10 +25,43 @@ function pasaFiltro(p: Producto, f: Filtro) {
 export function Catalogo() {
   const params = useSearchParams();
   // Al cambiar la URL se vuelve a montar con los filtros nuevos.
-  return <CatalogoInterno key={params.toString()} filtroInicial={params.get("filtro")} qInicial={params.get("q") ?? ""} />;
+  return (
+    <CatalogoInterno
+      key={params.toString()}
+      url={params.toString()}
+      filtroInicial={params.get("filtro")}
+      qInicial={params.get("q") ?? ""}
+      marca={params.get("marca")}
+      precioId={params.get("precio")}
+      aromaId={params.get("aroma")}
+    />
+  );
 }
 
-function CatalogoInterno({ filtroInicial, qInicial }: { filtroInicial: string | null; qInicial: string }) {
+type Props = {
+  url: string;
+  filtroInicial: string | null;
+  qInicial: string;
+  marca: string | null;
+  precioId: string | null;
+  aromaId: string | null;
+};
+
+function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaId }: Props) {
+  const rango = TIENDA.presupuestos.find((r) => r.id === precioId);
+  const aroma = TIENDA.aromas.find((a) => a.id === aromaId);
+  // Filtros activos que vienen de la URL; cada uno se quita con su "x".
+  const sin = (clave: string) => {
+    const p = new URLSearchParams(url);
+    p.delete(clave);
+    const resto = p.toString();
+    return resto ? `/catalogo?${resto}` : "/catalogo";
+  };
+  const activos = [
+    marca && { clave: "marca", texto: `Marca: ${marca}` },
+    rango && { clave: "precio", texto: rango.nombre },
+    aroma && { clave: "aroma", texto: `Aroma: ${aroma.nombre}` },
+  ].filter((x) => !!x);
   const { productos, stockDe } = useDemo();
   const [filtro, setFiltro] = useState<Filtro>(
     filtroInicial && FILTROS.some(([f]) => f === filtroInicial) ? filtroInicial : "todos",
@@ -39,7 +74,13 @@ function CatalogoInterno({ filtroInicial, qInicial }: { filtroInicial: string | 
   const visibles = useMemo(() => {
     const q = busqueda.toLowerCase().trim();
     const lista = productos.filter(
-      (p) => p.online && pasaFiltro(p, filtro) && (q === "" || `${p.nombre} ${p.marca}`.toLowerCase().includes(q)),
+      (p) =>
+        p.online &&
+        pasaFiltro(p, filtro) &&
+        pasaMarca(p, marca) &&
+        pasaPrecio(p, precioId) &&
+        pasaAroma(p, aromaId) &&
+        (q === "" || textoBusqueda(p).includes(q)),
     );
     const precio = (p: Producto) => Math.min(...p.variantes.map((v) => v.precio));
     if (orden === "menor") lista.sort((a, b) => precio(a) - precio(b));
@@ -50,7 +91,7 @@ function CatalogoInterno({ filtroInicial, qInicial }: { filtroInicial: string | 
       lista.sort((a, b) => disponible(a) - disponible(b));
     }
     return lista;
-  }, [productos, filtro, busqueda, orden, stockDe]);
+  }, [productos, filtro, busqueda, orden, stockDe, marca, precioId, aromaId]);
 
   const paginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
   const actual = Math.min(pagina, paginas);
@@ -89,7 +130,7 @@ function CatalogoInterno({ filtroInicial, qInicial }: { filtroInicial: string | 
                 setPagina(1);
               }}
               placeholder="Buscar"
-              aria-label="Buscar producto o marca"
+              aria-label="Buscar producto, marca o aroma"
               className="campo h-11 pl-9 text-sm"
             />
           </label>
@@ -134,6 +175,23 @@ function CatalogoInterno({ filtroInicial, qInicial }: { filtroInicial: string | 
           </button>
         ))}
       </div>
+
+      {activos.length > 0 && (
+        <ul aria-label="Filtros activos" className="mb-5 flex flex-wrap gap-2">
+          {activos.map((a) => (
+            <li key={a.clave}>
+              <Link
+                href={sin(a.clave)}
+                aria-label={`Quitar filtro ${a.texto}`}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-marca-suave px-3.5 text-sm font-medium text-marca no-underline transition-colors hover:bg-marca hover:text-sobre-marca"
+              >
+                {a.texto}
+                <X className="size-4" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-5">
         {enPagina.map((p, i) => (

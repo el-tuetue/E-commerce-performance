@@ -57,7 +57,7 @@
   --font-serif: var(--font-titulos), Georgia, serif;
 
   --animate-subir: subir 0.4s ease both;
-  --animate-marquesina: marquesina 40s linear infinite;
+  --animate-marquesina: marquesina 110s linear infinite;
   --animate-pop: pop 0.4s ease;
 
   @keyframes subir {

@@ -40,9 +40,13 @@ export function Destacado() {
           {producto.caracteristicas.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {producto.caracteristicas.slice(0, 3).map((n) => (
-                <span key={n} className="rounded-full border border-white/40 px-3 py-1.5 text-[13px]">
+                <Link
+                  key={n}
+                  href={`/catalogo?q=${encodeURIComponent(n)}`}
+                  className="inline-flex min-h-9 items-center rounded-full border border-white/40 px-3 py-1.5 text-[13px] text-white no-underline transition-colors hover:border-white hover:bg-white/10"
+                >
                   {n}
-                </span>
+                </Link>
               ))}
             </div>
           )}
