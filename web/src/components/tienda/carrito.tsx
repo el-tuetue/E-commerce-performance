@@ -41,6 +41,7 @@ export function Carrito() {
   const [entrega, setEntrega] = useState<Entrega>("retiro");
   const [medio, setMedio] = useState<Medio>("webpay");
   const [nombre, setNombre] = useState("");
+  const [sucursal, setSucursal] = useState(TIENDA.sucursales[0]?.direccion ?? TIENDA.contacto.direccion);
   const [error, setError] = useState("");
   const [pagado, setPagado] = useState<{ num: number; medio: Medio; entrega: Entrega } | null>(null);
 
@@ -169,7 +170,7 @@ export function Carrito() {
           <div className="flex flex-col gap-3.5 rounded-2xl border border-borde bg-superficie p-5">
             <h2 className="text-lg font-semibold">¿Cómo lo quieres recibir?</h2>
             <div role="group" aria-label="Tipo de entrega" className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
-              <Opcion activa={entrega === "retiro"} onClick={() => setEntrega("retiro")} titulo="Retiro en tienda" texto={`Gratis · ${TIENDA.contacto.direccion}`} />
+              <Opcion activa={entrega === "retiro"} onClick={() => setEntrega("retiro")} titulo="Retiro en tienda" texto={TIENDA.sucursales.length > 1 ? `Gratis · ${TIENDA.sucursales.length} tiendas para elegir` : `Gratis · ${TIENDA.contacto.direccion}`} />
               <Opcion
                 activa={entrega === "despacho"}
                 onClick={() => setEntrega("despacho")}
@@ -193,6 +194,18 @@ export function Carrito() {
                 Teléfono
                 <input type="tel" placeholder="+56 9" autoComplete="tel" className="campo h-11 font-normal" />
               </label>
+              {entrega === "retiro" && TIENDA.sucursales.length > 1 && (
+                <label className="flex flex-col gap-1.5 text-sm font-medium">
+                  Tienda donde retiras
+                  <select value={sucursal} onChange={(e) => setSucursal(e.target.value)} className="campo h-11 font-normal">
+                    {TIENDA.sucursales.map((s) => (
+                      <option key={s.direccion} value={s.direccion}>
+                        {s.nombre} · {s.direccion}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {entrega === "despacho" && (
                 <>
                   <label className="flex flex-col gap-1.5 text-sm font-medium">

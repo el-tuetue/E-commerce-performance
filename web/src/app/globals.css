@@ -7,34 +7,34 @@
    - acento: detalles llamativos (contador del carrito, gráfico del panel).
    ========================================================================== */
 @theme {
-  /* LA Perfumes: negro y crema del logo, con dorado como acento. */
-  --color-marca: #16181c; /* botones y enlaces: negro del logo */
+  /* Perfumarte: negro y rojo vino de la seda del logo, con letras blancas. */
+  --color-marca: #1a1112; /* botones y enlaces: negro del logo */
   --color-marca-oscuro: #000000;
-  --color-marca-suave: #f1ece2;
-  --color-marca-tenue: #f8f5ef;
-  --color-claro: #e4cf9e; /* dorado claro: detalles sobre fondo oscuro */
-  --color-acento: #8a6629; /* dorado: títulos pequeños, contador del carrito y gráfico del panel */
+  --color-marca-suave: #f5e8e8;
+  --color-marca-tenue: #fbf4f3;
+  --color-claro: #eba3a9; /* rosa claro: detalles sobre fondo oscuro */
+  --color-acento: #9b1c26; /* rojo vino: títulos pequeños, contador del carrito y gráfico del panel */
 
-  --color-tinta: #16181c;
-  --color-tinta-2: #25282e;
-  --color-gris: #5e5b56;
-  --color-humo: #d3cdc2;
-  --color-niebla: #e9e4da;
+  --color-tinta: #1a1112;
+  --color-tinta-2: #2a1d1f;
+  --color-gris: #615757;
+  --color-humo: #d8cccb;
+  --color-niebla: #ece2e1;
 
-  --color-fondo: #fdfbf7; /* crema del logo */
-  --color-panel: #f4f1ea;
-  --color-crema: #f3eee6;
-  --color-tabla: #faf8f3;
-  --color-borde: #e8e2d7;
-  --color-borde-fuerte: #d4ccbf;
-  --color-linea: #efeae1;
+  --color-fondo: #fcf9f8;
+  --color-panel: #f5efee;
+  --color-crema: #f4ecea;
+  --color-tabla: #fbf7f6;
+  --color-borde: #ecdfdd;
+  --color-borde-fuerte: #d9c6c3;
+  --color-linea: #f2e7e5;
 
   /* Roles que cambian en modo oscuro */
   --color-superficie: #ffffff; /* tarjetas, campos, encabezado */
-  --color-oscuro: #16181c; /* bloques oscuros (destacado, carrusel, caja) */
+  --color-oscuro: #170d0e; /* bloques oscuros (destacado, carrusel, caja) */
   --color-sobre-marca: #ffffff; /* texto sobre botones de color marca */
   --color-boton: #ffffff; /* botón claro sobre bloques oscuros o fotos */
-  --color-boton-texto: #16181c;
+  --color-boton-texto: #1a1112;
 
   --color-ok: #2e6b3f;
   --color-whatsapp: #17784a; /* botón "Consultar por WhatsApp" (versión catálogo); texto blanco 5:1 */
@@ -129,30 +129,30 @@ body {
    ========================================================================== */
 html.dark {
   color-scheme: dark;
-  --color-fondo: #111214;
-  --color-panel: #16181b;
-  --color-crema: #1d1f23;
-  --color-tabla: #1a1c1f;
-  --color-borde: #2a2d32;
-  --color-borde-fuerte: #3a3e44;
-  --color-linea: #23262a;
-  --color-superficie: #1a1c20;
+  --color-fondo: #110b0c;
+  --color-panel: #170f10;
+  --color-crema: #201517;
+  --color-tabla: #1b1213;
+  --color-borde: #332325;
+  --color-borde-fuerte: #4a3436;
+  --color-linea: #291c1e;
+  --color-superficie: #1c1314;
 
   --color-tinta: #f2ede4;
   --color-gris: #a9a49b;
   --color-humo: #c9c3b8;
   --color-niebla: #ddd6ca;
 
-  --color-marca: #d4b36a; /* dorado: en oscuro los botones pasan a dorado */
-  --color-marca-oscuro: #e2c582;
-  --color-marca-suave: #2b2618;
-  --color-marca-tenue: #201d15;
-  --color-sobre-marca: #16181c;
-  --color-oscuro: #24262b;
-  --color-tinta-2: #2f3237;
-  --color-boton: #f2ede4;
-  --color-boton-texto: #16181c;
-  --color-acento: #c9a24a;
+  --color-marca: #e2646e; /* rojo claro: en oscuro los botones pasan al rojo del logo */
+  --color-marca-oscuro: #ec8189;
+  --color-marca-suave: #34191c;
+  --color-marca-tenue: #251214;
+  --color-sobre-marca: #170d0e;
+  --color-oscuro: #2a1416;
+  --color-tinta-2: #3a2427;
+  --color-boton: #f4ecea;
+  --color-boton-texto: #170d0e;
+  --color-acento: #e2646e;
 
   --color-ok: #7cc495;
   --color-ok-fondo: #16301f;
@@ -173,11 +173,11 @@ html.dark {
 .fondo-tienda {
   background-color: var(--color-fondo);
   background-image:
-    radial-gradient(900px 560px at 0% 0%, rgb(201 162 74 / 0.13), transparent 70%),
-    radial-gradient(820px 620px at 100% 22%, rgb(216 168 160 / 0.16), transparent 70%),
-    radial-gradient(760px 560px at 6% 64%, rgb(201 162 74 / 0.1), transparent 70%),
-    radial-gradient(820px 560px at 98% 90%, rgb(216 168 160 / 0.13), transparent 70%),
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cpolygon%20points%3D%2248.0%2C53.0%2048.9%2C59.1%2055.0%2C60.0%2048.9%2C60.9%2048.0%2C67.0%2047.1%2C60.9%2041.0%2C60.0%2047.1%2C59.1%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.35%22%2F%3E%3Cpolygon%20points%3D%22232.0%2C34.0%20232.5%2C37.5%20236.0%2C38.0%20232.5%2C38.5%20232.0%2C42.0%20231.5%2C38.5%20228.0%2C38.0%20231.5%2C37.5%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%22150.0%2C165.0%20150.6%2C169.4%20155.0%2C170.0%20150.6%2C170.6%20150.0%2C175.0%20149.4%2C170.6%20145.0%2C170.0%20149.4%2C169.4%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.25%22%2F%3E%3Cpolygon%20points%3D%22282.0%2C228.0%20283.0%2C235.0%20290.0%2C236.0%20283.0%2C237.0%20282.0%2C244.0%20281.0%2C237.0%20274.0%2C236.0%20281.0%2C235.0%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%2270.0%2C264.0%2070.5%2C267.5%2074.0%2C268.0%2070.5%2C268.5%2070.0%2C272.0%2069.5%2C268.5%2066.0%2C268.0%2069.5%2C267.5%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22104%22%20r%3D%221.4%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%22160%22%20r%3D%221.2%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22306%22%20r%3D%221.4%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2222%22%20r%3D%221%22%20fill%3D%22%23b8924a%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E");
+    radial-gradient(900px 560px at 0% 0%, rgb(155 28 38 / 0.08), transparent 70%),
+    radial-gradient(820px 620px at 100% 22%, rgb(120 20 30 / 0.07), transparent 70%),
+    radial-gradient(760px 560px at 6% 64%, rgb(155 28 38 / 0.06), transparent 70%),
+    radial-gradient(820px 560px at 98% 90%, rgb(120 20 30 / 0.07), transparent 70%),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cpolygon%20points%3D%2248.0%2C53.0%2048.9%2C59.1%2055.0%2C60.0%2048.9%2C60.9%2048.0%2C67.0%2047.1%2C60.9%2041.0%2C60.0%2047.1%2C59.1%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Cpolygon%20points%3D%22232.0%2C34.0%20232.5%2C37.5%20236.0%2C38.0%20232.5%2C38.5%20232.0%2C42.0%20231.5%2C38.5%20228.0%2C38.0%20231.5%2C37.5%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%22150.0%2C165.0%20150.6%2C169.4%20155.0%2C170.0%20150.6%2C170.6%20150.0%2C175.0%20149.4%2C170.6%20145.0%2C170.0%20149.4%2C169.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.25%22%2F%3E%3Cpolygon%20points%3D%22282.0%2C228.0%20283.0%2C235.0%20290.0%2C236.0%20283.0%2C237.0%20282.0%2C244.0%20281.0%2C237.0%20274.0%2C236.0%20281.0%2C235.0%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpolygon%20points%3D%2270.0%2C264.0%2070.5%2C267.5%2074.0%2C268.0%2070.5%2C268.5%2070.0%2C272.0%2069.5%2C268.5%2066.0%2C268.0%2069.5%2C267.5%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22104%22%20r%3D%221.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%22160%22%20r%3D%221.2%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22306%22%20r%3D%221.4%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2222%22%20r%3D%221%22%20fill%3D%22%239b1c26%22%20fill-opacity%3D%220.35%22%2F%3E%3C%2Fsvg%3E");
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   background-size: auto, auto, auto, auto, 320px 320px;
 }

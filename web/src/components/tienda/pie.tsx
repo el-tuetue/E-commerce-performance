@@ -14,12 +14,21 @@ export function Pie() {
           </div>
         </div>
         <div>
-          <p className="mb-1 font-semibold sm:mb-2">Visítanos</p>
-          <p className="text-gris">
-            {contacto.direccion}
-            <br />
-            {contacto.horario}
-          </p>
+          <p className="mb-1 font-semibold sm:mb-2">{TIENDA.sucursales.length > 1 ? "Nuestras tiendas" : "Visítanos"}</p>
+          {TIENDA.sucursales.length > 1 ? (
+            <ul className="text-gris">
+              {TIENDA.sucursales.map((s) => (
+                <li key={s.direccion}>{s.direccion}</li>
+              ))}
+              <li>{contacto.horario}</li>
+            </ul>
+          ) : (
+            <p className="text-gris">
+              {contacto.direccion}
+              <br />
+              {contacto.horario}
+            </p>
+          )}
         </div>
         <div>
           <p className="mb-1 font-semibold sm:mb-2">Contacto</p>

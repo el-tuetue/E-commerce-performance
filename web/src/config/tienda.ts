@@ -3,7 +3,7 @@
 //  Este es el archivo que se edita para cada cliente: nombre, contacto,
 //  categorías, portada y textos. Los colores están en src/app/globals.css
 //  (@theme) y los productos en src/lib/datos.ts.
-//  Configuración actual: LA Perfumes (prototipo).
+//  Configuración actual: Perfumarte, Concepción (prototipo).
 // ============================================================================
 
 import { CreditCard, MessageCircle, ShieldCheck, Store, Truck, type LucideIcon } from "lucide-react";
@@ -35,6 +35,8 @@ export type Slide = {
   pos?: string; // encuadre de la foto; en celular se ve solo una parte
 };
 
+export type Sucursal = { nombre: string; direccion: string };
+
 export type Beneficio = { icono: LucideIcon; titulo: string; texto: string };
 
 export type Vitrina = {
@@ -61,36 +63,44 @@ export type EjemploProducto = {
 
 export const TIENDA = {
   // --- Marca ---
-  nombre: "LA Perfumes",
-  bajada: "Perfumería", // texto pequeño bajo el nombre en el logo
+  nombre: "Perfumarte",
+  bajada: "Perfumes", // texto pequeño bajo el nombre en el logo
   descripcion: VENTA_WHATSAPP
-    ? "Perfumes originales de diseñador y árabes, con el stock real del local. Consulta por WhatsApp y retira en tienda."
-    : "Perfumes originales de diseñador y árabes, con el stock real del local. Retiro gratis en tienda o despacho a domicilio.",
+    ? "Expertos en perfumería: perfumes originales árabes, de diseñador y de nicho. Consulta por WhatsApp y retira en nuestras tiendas de Concepción."
+    : "Expertos en perfumería: perfumes originales árabes, de diseñador y de nicho. Retiro gratis en nuestras tiendas de Concepción o despacho a domicilio.",
   // Logo: una imagen en /public, o "" para usar las iniciales del nombre.
-  // El archivo actual mide 138 px: no mostrarlo a más de 72 px hasta tener el original.
+  // El archivo actual mide 150 px (sacado de Instagram): no mostrarlo a más de 72 px hasta tener el original.
   logo: "/logo.png",
 
   // Franja superior (en celular se muestra la versión corta).
   aviso: {
     corto: "Perfumes 100% originales · Retiro gratis",
     largo: VENTA_WHATSAPP
-      ? "Perfumes 100% originales · Consulta por WhatsApp · Retiro en tienda"
-      : "Perfumes 100% originales · Retiro gratis en tienda · Despacho a [COMUNAS DE DESPACHO] · Pago seguro",
+      ? "Expertos en perfumería · Perfumes 100% originales · Consulta por WhatsApp · Retiro en nuestras tiendas de Concepción"
+      : "Expertos en perfumería · Perfumes 100% originales · Retiro gratis en nuestras tiendas de Concepción · Pago seguro",
   },
 
   // --- Contacto y local ---
   contacto: {
-    direccion: "[DIRECCIÓN DEL LOCAL]",
+    direccion: "O'Higgins 780, Concepción", // tienda principal
     horario: "[HORARIO DE ATENCIÓN]",
     whatsapp: "[NÚMERO]",
     whatsappUrl: "https://wa.me/", // ej: https://wa.me/56912345678
-    instagram: "[@CUENTA]",
+    instagram: "@perfumarteperfumes",
   },
+
+  // Tiendas donde se puede retirar (sacadas del Instagram de la tienda; confirmar con el cliente).
+  sucursales: [
+    { nombre: "Perfumarte O'Higgins", direccion: "O'Higgins 780, Concepción" },
+    { nombre: "Perfumarte en Espacio Huellas", direccion: "Castellón 396, Concepción" },
+    { nombre: "Perfumarte Vega Monumental", direccion: "Vega Monumental, local 238, Concepción" },
+    { nombre: "Perfumarte Privé (nicho)", direccion: "Barros Arana 645, Concepción" },
+  ] as Sucursal[],
 
   // --- Envío y pago ---
   envio: {
     costo: 3990, // costo de ejemplo del despacho
-    cobertura: "[COMUNAS DE DESPACHO]",
+    cobertura: "[COMUNAS DEL GRAN CONCEPCIÓN]",
     preparacion: "[TIEMPO DE PREPARACIÓN]",
   },
   cuotas: VENTA_WHATSAPP ? "Consulta disponibilidad y medios de pago por WhatsApp" : "Precio referencial · hasta 3 cuotas sin interés",
@@ -98,14 +108,14 @@ export const TIENDA = {
   // --- Catálogo ---
   // Un perfume puede estar en varias categorías (ej: "Árabes" y "Hombre").
   categorias: [
-    { id: "mujer", nombre: "Mujer", descripcion: "Chanel, YSL, Lattafa Yara", foto: "/fotos/coco.jpg" },
-    { id: "hombre", nombre: "Hombre", descripcion: "Dior, Armani, Rabanne", foto: "/fotos/acqua.jpg", pos: "center 35%" },
-    { id: "arabe", nombre: "Árabes", descripcion: "Oud, ámbar y bakhoor", foto: "/fotos/bakhoor.jpg", pos: "center 40%" },
+    { id: "arabe", nombre: "Árabes", descripcion: "Lattafa, Armaf, Rasasi, Afnan", foto: "/fotos/bakhoor.jpg", pos: "center 40%" },
+    { id: "mujer", nombre: "Mujer", descripcion: "Lattafa Yara, Chanel, YSL", foto: "/fotos/coco.jpg" },
+    { id: "hombre", nombre: "Hombre", descripcion: "Asad, Club de Nuit, Dior", foto: "/fotos/acqua.jpg", pos: "center 35%" },
     { id: "unisex", nombre: "Unisex", descripcion: "Para compartir", foto: "/fotos/rasasi-dhan-oud.jpg", enPortada: false },
     { id: "disenador", nombre: "Diseñador", descripcion: "Dior, Chanel, YSL y más", foto: "/fotos/chanel5.jpg", enPortada: false },
   ] as Categoria[],
   // Categoría con acceso directo en la barra inferior del celular.
-  categoriaDestacada: "mujer",
+  categoriaDestacada: "arabe",
   porPagina: 8, // productos por página en el catálogo
   // Cómo se llaman los productos en los textos (ej: "12 perfumes", "No encontramos perfumes…").
   producto: { singular: "perfume", plural: "perfumes" },
@@ -113,13 +123,13 @@ export const TIENDA = {
   // --- Portada ---
   slides: [
     {
-      foto: "/fotos/chanel5.jpg",
-      alt: "Frasco de Chanel N°5 iluminado",
-      eyebrow: "Para ella",
-      titulo: "La elegancia de un clásico",
-      texto: "Chanel, YSL y más: perfumes originales con stock real del local. Retira gratis o recíbelo en tu casa.",
-      cta: "Ver perfumes de mujer",
-      href: "/catalogo?filtro=mujer",
+      foto: "/fotos/tienda-oud.jpg",
+      alt: "Vitrina con perfumes árabes, oud y bakhoor",
+      eyebrow: "Expertos en perfumería árabe",
+      titulo: "El arte del oud",
+      texto: "Lattafa, Armaf, Rasasi, Afnan, Orientica y Maison Alhambra: originales, intensos y a muy buen precio.",
+      cta: "Ver perfumes árabes",
+      href: "/catalogo?filtro=arabe",
       lado: "left",
     },
     {
@@ -127,27 +137,27 @@ export const TIENDA = {
       alt: "Frasco dorado de Rabanne 1 Million Parfum",
       eyebrow: "Para él",
       titulo: "Brilla con 1 Million",
-      texto: "El clásico dorado de Rabanne, especiado y cálido. Disponible en el local y online.",
+      texto: "El clásico dorado de Rabanne, especiado y cálido. Disponible en nuestras tiendas y online.",
       cta: "Ver perfumes de hombre",
       href: "/catalogo?filtro=hombre",
       lado: "right",
       pos: "30% center",
     },
     {
-      foto: "/fotos/tienda-oud.jpg",
-      alt: "Vitrina con perfumes árabes, oud y bakhoor",
-      eyebrow: "Perfumería árabe",
-      titulo: "El arte del oud",
-      texto: "Lattafa, Armaf, Al Haramain y Rasasi: intensos, duraderos y a muy buen precio.",
-      cta: "Ver perfumes árabes",
-      href: "/catalogo?filtro=arabe",
+      foto: "/fotos/chanel5.jpg",
+      alt: "Frasco de Chanel N°5 iluminado",
+      eyebrow: "Para ella",
+      titulo: "La elegancia de un clásico",
+      texto: "Chanel, YSL y los árabes más pedidos: perfumes originales con stock real. Retira gratis en Concepción.",
+      cta: "Ver perfumes de mujer",
+      href: "/catalogo?filtro=mujer",
       lado: "left",
     },
   ] as Slide[],
 
   beneficios: [
-    { icono: ShieldCheck, titulo: "100% originales", texto: "Los mismos perfumes que vendemos en el local." },
-    { icono: Store, titulo: "Retiro gratis", texto: VENTA_WHATSAPP ? "Reserva por WhatsApp y pasa a buscarlo al local." : "Compra online y pasa a buscarlo al local." },
+    { icono: ShieldCheck, titulo: "100% originales", texto: "Los mismos perfumes que vendemos en nuestras tiendas." },
+    { icono: Store, titulo: "Tiendas en Concepción", texto: VENTA_WHATSAPP ? "Reserva por WhatsApp y retira en la tienda que te quede más cerca." : "Compra online y retira gratis en la tienda que te quede más cerca." },
     { icono: Truck, titulo: "Despacho a domicilio", texto: "Cobertura: [COMUNAS DE DESPACHO]." },
     VENTA_WHATSAPP
       ? { icono: MessageCircle, titulo: "Atención por WhatsApp", texto: "Te asesoramos y coordinamos el pago y el retiro." }
@@ -156,22 +166,22 @@ export const TIENDA = {
 
   vitrinas: [
     {
-      id: "titulo-regalos",
-      eyebrow: "Los favoritos",
-      titulo: "Lo más vendido",
-      texto: "Los perfumes que más salen del local este mes.",
+      id: "titulo-arabes",
+      eyebrow: "Nuestra especialidad",
+      titulo: "Los árabes más pedidos",
+      texto: "Intensos, duraderos y a muy buen precio. Si no sabes por cuál partir, empieza por estos.",
+      slugs: ["lattafa-khamrah", "lattafa-yara", "maison-alhambra-salvo", "orientica-royal-amber"],
+      href: "/catalogo?filtro=arabe",
+      cta: "Ver todos los árabes",
+    },
+    {
+      id: "titulo-disenador",
+      eyebrow: "También de diseñador",
+      titulo: "Clásicos que nunca fallan",
+      texto: "Dior, Chanel, YSL y Rabanne, originales y con stock real.",
       slugs: ["chanel-coco-mademoiselle", "dior-sauvage", "ysl-black-opium", "rabanne-1-million"],
       href: "/catalogo?filtro=disenador",
       cta: "Ver todos los de diseñador",
-    },
-    {
-      id: "titulo-arabes",
-      eyebrow: "Tendencia",
-      titulo: "Perfumes árabes",
-      texto: "Intensos, duraderos y a muy buen precio. Si no sabes por cuál partir, empieza por estos.",
-      slugs: ["lattafa-khamrah", "lattafa-yara", "lattafa-asad", "armaf-club-de-nuit-intense"],
-      href: "/catalogo?filtro=arabe",
-      cta: "Ver todos los árabes",
     },
   ] as Vitrina[],
 
@@ -184,7 +194,7 @@ export const TIENDA = {
   // Bloque final de contacto.
   ayuda: {
     titulo: "¿No sabes cuál elegir?",
-    texto: "Escríbenos y te recomendamos según el gusto de quien lo va a usar. También armamos paquetes de regalo.",
+    texto: "Somos expertos en perfumería: escríbenos y te recomendamos según el gusto de quien lo va a usar. ¿Vendes perfumes? Pregunta por nuestros precios mayoristas.",
   },
 
   ejemploProducto: {
@@ -214,7 +224,7 @@ export const TIENDA = {
   },
 
   // Clave del almacenamiento de la demo en el navegador. Cámbiala si cambias los datos de ejemplo.
-  claveDemo: "la-perfumes-v1",
+  claveDemo: "perfumarte-v1",
 };
 
 export function categoriaPorId(id: string) {

@@ -200,14 +200,14 @@ function Detalle({ producto }: { producto: Producto }) {
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Store className="size-5 shrink-0 text-marca" aria-hidden />
-                  <span>Retiro en el local: {TIENDA.contacto.direccion}</span>
+                  <span>Retiro en {TIENDA.sucursales.length > 1 ? `nuestras ${TIENDA.sucursales.length} tiendas` : `el local: ${TIENDA.contacto.direccion}`}</span>
                 </div>
               </>
             ) : (
               <>
                 <div className="flex items-center gap-2.5">
                   <Store className="size-5 shrink-0 text-marca" aria-hidden />
-                  <span>Retiro gratis en el local: listo en {TIENDA.envio.preparacion}</span>
+                  <span>Retiro gratis en {TIENDA.sucursales.length > 1 ? `cualquiera de nuestras ${TIENDA.sucursales.length} tiendas` : "el local"}: listo en {TIENDA.envio.preparacion}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Truck className="size-5 shrink-0 text-marca" aria-hidden />
