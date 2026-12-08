@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { TIENDA } from "@/config/tienda";
 import type { Producto } from "@/lib/datos";
 import { useDemo } from "@/lib/demo-store";
-import { pasaAroma, pasaMarca, pasaPrecio, textoBusqueda } from "@/lib/filtros";
+import { pasaAroma, pasaEtiqueta, pasaMarca, pasaPrecio, textoBusqueda } from "@/lib/filtros";
 import { TarjetaProducto } from "./tarjeta-producto";
 
 // "todos" o el id de una categoría (se definen en src/config/tienda.ts).
@@ -34,6 +34,7 @@ export function Catalogo() {
       marca={params.get("marca")}
       precioId={params.get("precio")}
       aromaId={params.get("aroma")}
+      etiqueta={params.get("etiqueta")}
     />
   );
 }
@@ -45,9 +46,10 @@ type Props = {
   marca: string | null;
   precioId: string | null;
   aromaId: string | null;
+  etiqueta: string | null;
 };
 
-function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaId }: Props) {
+function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaId, etiqueta }: Props) {
   const rango = TIENDA.presupuestos.find((r) => r.id === precioId);
   const aroma = TIENDA.aromas.find((a) => a.id === aromaId);
   // Filtros activos que vienen de la URL; cada uno se quita con su "x".
@@ -61,6 +63,7 @@ function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaI
     marca && { clave: "marca", texto: `Marca: ${marca}` },
     rango && { clave: "precio", texto: rango.nombre },
     aroma && { clave: "aroma", texto: `Aroma: ${aroma.nombre}` },
+    etiqueta && { clave: "etiqueta", texto: `#${etiqueta}` },
   ].filter((x) => !!x);
   const { productos, stockDe } = useDemo();
   const [filtro, setFiltro] = useState<Filtro>(
@@ -80,6 +83,7 @@ function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaI
         pasaMarca(p, marca) &&
         pasaPrecio(p, precioId) &&
         pasaAroma(p, aromaId) &&
+        pasaEtiqueta(p, etiqueta) &&
         (q === "" || textoBusqueda(p).includes(q)),
     );
     const precio = (p: Producto) => Math.min(...p.variantes.map((v) => v.precio));
@@ -91,7 +95,7 @@ function CatalogoInterno({ url, filtroInicial, qInicial, marca, precioId, aromaI
       lista.sort((a, b) => disponible(a) - disponible(b));
     }
     return lista;
-  }, [productos, filtro, busqueda, orden, stockDe, marca, precioId, aromaId]);
+  }, [productos, filtro, busqueda, orden, stockDe, marca, precioId, aromaId, etiqueta]);
 
   const paginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
   const actual = Math.min(pagina, paginas);

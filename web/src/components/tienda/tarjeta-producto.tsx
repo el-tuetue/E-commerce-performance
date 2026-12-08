@@ -6,6 +6,7 @@ import { formatoPrecio, nombreVariante, variantePrincipal, type Producto } from 
 import { useDemo } from "@/lib/demo-store";
 import { VENTA_WHATSAPP } from "@/config/tienda";
 import { BotonWhatsApp } from "./boton-whatsapp";
+import { linkEtiqueta } from "@/lib/filtros";
 
 export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; indice?: number }) {
   const { stockDe, agregarAlCarrito, avisar, estado } = useDemo();
@@ -88,6 +89,18 @@ export function TarjetaProducto({ producto, indice = 0 }: { producto: Producto; 
           <p className="mt-0.5 line-clamp-1 text-xs text-gris sm:text-[13px]">
             Inspirado en <span className="font-medium text-tinta">{producto.inspiradoEn}</span>
           </p>
+        )}
+
+        {producto.etiquetas && producto.etiquetas.length > 0 && (
+          <ul aria-label="Etiquetas" className="mt-1.5 flex flex-wrap gap-x-2 text-xs">
+            {producto.etiquetas.slice(0, 3).map((e) => (
+              <li key={e}>
+                <Link href={linkEtiqueta(e)} className="text-acento no-underline hover:underline">
+                  #{e}
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
 
         <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">

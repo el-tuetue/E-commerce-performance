@@ -8,6 +8,7 @@ import { TIENDA, VENTA_WHATSAPP, categoriaPorId } from "@/config/tienda";
 import { BotonWhatsApp } from "./boton-whatsapp";
 import { formatoPrecio, nombreVariante, variantePrincipal, type Producto } from "@/lib/datos";
 import { useDemo } from "@/lib/demo-store";
+import { linkEtiqueta } from "@/lib/filtros";
 
 export function DetalleProducto({ slug }: { slug: string }) {
   const { productos, listo } = useDemo();
@@ -245,6 +246,22 @@ function Detalle({ producto }: { producto: Producto }) {
                   >
                     <Check className="size-3.5" strokeWidth={2.6} aria-hidden />
                     {c}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {producto.etiquetas && producto.etiquetas.length > 0 && (
+            <ul aria-label="Etiquetas" className="flex flex-wrap gap-2">
+              {producto.etiquetas.map((e) => (
+                <li key={e}>
+                  <Link
+                    href={linkEtiqueta(e)}
+                    title={`Ver perfumes con ${e}`}
+                    className="inline-flex min-h-9 items-center rounded-full border border-borde-fuerte px-3 py-1.5 text-[13px] font-medium text-acento no-underline transition-colors hover:border-marca hover:bg-marca hover:text-sobre-marca"
+                  >
+                    #{e}
                   </Link>
                 </li>
               ))}

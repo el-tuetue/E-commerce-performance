@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TIENDA } from "@/config/tienda";
 import { PRODUCTOS } from "@/lib/datos";
-import { pasaAroma, pasaPrecio } from "@/lib/filtros";
+import { etiquetasPopulares, linkEtiqueta, pasaAroma, pasaPrecio } from "@/lib/filtros";
 
 // "Encuentra tu perfume": atajos al catálogo por presupuesto y por aroma, con cuántos hay de cada uno.
 export function Encuentra() {
@@ -23,6 +23,10 @@ export function Encuentra() {
         n: online.filter((p) => pasaAroma(p, a.id)).length,
       })),
     },
+    {
+      titulo: "Notas más buscadas",
+      items: etiquetasPopulares(online, 12).map(([e, n]) => ({ texto: `#${e}`, href: linkEtiqueta(e), n })),
+    },
   ];
 
   return (
@@ -32,8 +36,8 @@ export function Encuentra() {
           Encuentra tu perfume
         </h2>
         <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:gap-8">
-          {grupos.map((g) => (
-            <div key={g.titulo}>
+          {grupos.map((g, gi) => (
+            <div key={g.titulo} className={gi === 2 ? "lg:col-span-2" : ""}>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[1.8px] text-gris">{g.titulo}</p>
               <ul className="sin-barra -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                 {g.items
