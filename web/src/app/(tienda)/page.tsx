@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Carrusel } from "@/components/tienda/carrusel";
 import { Destacado } from "@/components/tienda/destacado";
-import { Encuentra } from "@/components/tienda/encuentra";
+import { PorNotas, PorPresupuesto } from "@/components/tienda/encuentra";
 import { Portada } from "@/components/tienda/portada";
 import { Tiendas } from "@/components/tienda/tiendas";
 import { Vitrina } from "@/components/tienda/vitrina";
@@ -72,7 +72,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <Encuentra />
+      <PorPresupuesto />
 
       <section
         id="marcas"
@@ -111,11 +111,13 @@ export default function Inicio() {
 
       {vitrina1 && <Vitrina {...vitrina1} />}
 
-      <Destacado />
+      <PorNotas />
 
       {otrasVitrinas.map((v) => (
         <Vitrina key={v.id} {...v} />
       ))}
+
+      <Destacado />
 
       {TIENDA.sucursales.length > 1 ? (
         <Tiendas />
